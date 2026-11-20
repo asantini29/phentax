@@ -1133,9 +1133,7 @@ class IMRPhenomTHM:
                 T,
             )
         )
-
-        strain = jnp.zeros_like(times, dtype=jnp.complex128)
-
+        
         # Vmap over the batch of parameters
         strain = jax.vmap(self._compute_strain_single)(
             times,
